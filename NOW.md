@@ -4,6 +4,7 @@
 Start here: read programme `NOW.md` (Start here) and `CLAUDE.md`; this repo's own notes follow.
 
 ## Status
+Step: tick-over · value: upkeep · next: rugby skill clean-up (#2) · size: S · by: Wayne · move: You
 PARKED — in production use as `wayne-skills`, healthy; not in programme plan-2026-11. No open issues or PRs.
 
 ## Next
