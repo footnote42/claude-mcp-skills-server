@@ -10,7 +10,7 @@ Run it two questions per turn: usually one fact check and one real question. Let
 
 ## Steps
 
-1. **The plain story.** "Tell me what happened, from arriving to leaving — no judgment yet, include what surprised you." Done when the coach has given the whole day or session in their own words.
+1. **The plain story.** If the day was hard, say so in one line first; then: "Tell me what happened, from arriving to leaving — no judgment yet, include what surprised you." Done when the coach has given the whole day or session in their own words.
 
 2. **Mirror as threads.** Reflect the account back as a short table: thread, what was observed, framework mapping. Name the headline thread. Check any law or rule the coach cites against a source; anything unsourced is marked `⚠ VERIFY`, never coached as law. Done when the coach agrees the threads are right.
 
@@ -45,13 +45,17 @@ Run it two questions per turn: usually one fact check and one real question. Let
 
 One page per retro, filed as in **Filing** in `SKILL.md`: `Areas/Rugby Coaching/Seasons/<season>/Sessions/YYYYMMDD - <Event>.md` in the Obsidian vault, dated the day of the session. On mobile, output the page as a markdown block for the coach to paste.
 
+Frontmatter as in **Filing** in `SKILL.md`, with `type: log` and a description that carries the verdict:
+
 ```yaml
 ---
 type: log
 title: YYYYMMDD - <Event>
 description: "<one line: squad, event, the verdict in brief>"
 domain: coaching
-tags: [rugby, u11, <festival|training>, reflection]
+tags:
+  - domain/rugby
+  - season/<yyyyyy>
 created: <today>
 timestamp: <today>T00:00:00Z
 status: active

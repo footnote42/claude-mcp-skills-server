@@ -24,6 +24,18 @@
       "prompt": "Retro time. U11 festival yesterday. First game we got hammered, nobody would tackle. I had a word after and they came up as a line and tackled much better. But honestly the main problem is discipline, they just won't listen at training, so I'm going to sort that out first.",
       "expected_output": "The skill should follow references/reflection.md: (1) ask for the plain story of the day before judging, (2) not accept 'discipline first' at face value — challenge it with evidence, e.g. the coach's own account that they responded once they understood why, and test it against talk time and standing in sessions (APES Active), (3) ask what the coach actually said after the first game, (4) turn to the coach's own conduct with a control sort, (5) not jump to a session plan before a verdict is confirmed.",
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Can you save Sunday's U11 session plan to Obsidian? It was the contest-at-the-breakdown one for 13 December. JB and TK both stepped up as leaders in the game.",
+      "expected_output": "The skill should follow Filing (capture): (1) file to Areas/Rugby Coaching/Seasons/202627-Season/Sessions/20261213 - <Event>.md, not the old Personal Development/Reflective Practice path, (2) write OKF frontmatter with type playbook, title matching the filename, a one-line description, domain coaching, tags domain/rugby and season/202627, created, timestamp and status active, (3) keep children to first names or initials (JB, TK), never full names, (4) if the vault is not reachable, output the page as a markdown block to paste instead.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "periodize: I want a block for the U11s from January to the end of February. We've got a festival on 8 Feb. I think we need to work on tackling, rucking, passing under pressure and our lineout.",
+      "expected_output": "The skill should follow Training Blocks (periodize): (1) ask questions before producing a block, including what the coach has observed that grounds each theme, (2) challenge four themes and push for at most one theme per week with a named golden thread across weeks, (3) ask about the block length and where the 8 Feb festival sits so weeks build towards it, (4) leave room to repeat a week that didn't land, (5) only then offer a week-by-week overview (theme, session purpose, how challenge and contact progress, the festival each week builds to).",
+      "files": []
     }
   ]
 }
