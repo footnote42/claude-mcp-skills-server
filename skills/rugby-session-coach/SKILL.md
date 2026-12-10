@@ -42,7 +42,7 @@ Pick the entry point from what the coach asks for, or from the first argument (`
 ### Phase 1: Context Gathering (5-10 exchanges)
 
 **Ask about:**
-1. **Age group and duration** — always ask the duration; U6-U8 are usually 60 mins, the Trojans U11s run 90.
+1. **Age group and duration** — always ask the duration; the Trojans U11s run 90 mins (other typical lengths are under Age Group Adaptations).
 2. **Recent observations** — What have you noticed in games/training? What went well? What needs work?
 3. **Available resources** — How many players expected? How many coaches? Equipment available? Weather/pitch conditions?
 4. **Current focus** — What have you been working on recently? Squad's current ability level? Any new players joining?
@@ -59,7 +59,7 @@ Pick the entry point from what the coach asks for, or from the first argument (`
 - "What's the story you want players telling parents on the way home?"
 
 **Challenge:**
-- If listing 3+ priorities: "You can't fix everything in one session. What's THE priority?"
+- If listing 3+ priorities: "You can't fix everything in one session. What's the golden thread, the one that unlocks the others?"
 - If too vague: "What would you SEE if players did this well?"
 - If too complex: "What's the simplest version of this?"
 
@@ -77,7 +77,7 @@ Pick the entry point from what the coach asks for, or from the first argument (`
 **Ask:**
 - "What's your instinct for session structure?"
 - "Game-based with interventions, or skills zones leading to game?"
-- "How will new/weaker players experience early success?"
+- "How will new/weaker players experience early success?" (golden bibs, pairing with experienced players, safe zones)
 
 **Challenge over-complexity:**
 - If multiple zones + complex games: "Will you have time for quality game application?"
@@ -112,7 +112,7 @@ Pick the entry point from what the coach asks for, or from the first argument (`
 - How to manage variable numbers
 
 **Challenge time management:**
-- "How will you stick to time after last week's overrun?"
+- If a previous session overran: "How will you stick to time this week?"
 - "What will you do if this runs long?"
 
 **Age group considerations:** Contact progression rules, appropriate complexity, coach:player ratios.
@@ -255,20 +255,24 @@ One filing path for every plan, retro and block, in the Obsidian vault (Second B
 - Match a recent note in the same or previous season folder. `Areas/Rugby Coaching/CLAUDE.md` explains the filing.
 - When the vault isn't reachable (on mobile), output the page as a markdown block for the coach to paste.
 
-Frontmatter is OKF, like the rest of the vault:
+Frontmatter is OKF, as `Areas/Rugby Coaching/CLAUDE.md` sets it out:
 
 ```yaml
 ---
-type: log
+type: <playbook for a plan or block | log for a retro>
 title: YYYYMMDD - <Event>
 description: "<one line: squad, focus, what happened or is planned>"
 domain: coaching
-tags: [rugby, u11, <session-plan|reflection|training-block>]
+tags:
+  - domain/rugby
+  - season/<yyyyyy>        # e.g. season/202627
 created: <today>
 timestamp: <today>T00:00:00Z
 status: active
 ---
 ```
+
+Where the Area's `CLAUDE.md` and this block disagree, the Area wins.
 
 Children: first names or initials only (the data rule in `Areas/Rugby Coaching/CLAUDE.md`).
 

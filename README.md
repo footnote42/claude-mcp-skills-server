@@ -51,7 +51,13 @@ Expert rugby coach mentor that guides coaches through session planning via Socra
 
 Does not write the session plan for you — it coaches you through building it. Covers context gathering, priority identification, structure development, and logistics, then generates two artefacts: a full structured session plan and a condensed WhatsApp summary for the coaching team.
 
-The single source for rugby sessions. Entry points: `plan`, `review` (post-session retro), `capture` (file to the vault at `Areas/Rugby Coaching/Seasons/<season>/Sessions/YYYYMMDD - <Event>.md` with OKF frontmatter) and `periodize` (multi-week block). The folder also installs unchanged as a Claude Code skill: copy or link `skills/rugby-session-coach/` into `~/.claude/skills/`.
+The single source for rugby sessions. Entry points: `plan`, `review` (post-session retro), `capture` (file to the vault at `Areas/Rugby Coaching/Seasons/<season>/Sessions/YYYYMMDD - <Event>.md` with OKF frontmatter) and `periodize` (multi-week block).
+
+One folder serves three surfaces:
+
+- **MCP tool** — `invoke_rugby_session_coach`, from this server.
+- **Claude Code skill** — copy or link `skills/rugby-session-coach/` into `~/.claude/skills/`. It installs unchanged.
+- **claude.ai skill** — run `python scripts/build_skill_zip.py` to write `dist/rugby-session-coach.zip`, then upload it in claude.ai Settings > Skills. The script drops the frontmatter keys claude.ai rejects (`persona`, `argument-hint`) from the zipped copy only, and leaves out `evals/`. Re-upload after each change to the skill.
 
 ### `invoke_stoic_reflection_coach`
 
