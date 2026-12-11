@@ -28,7 +28,6 @@ Claude Code or Claude desktop app
     skills/
       notebooklm/SKILL.md
       rugby-session-coach/SKILL.md
-      stoic-reflection-coach/SKILL.md
       youtube-search/SKILL.md
       yt-research-pipeline/SKILL.md
 ```
@@ -45,6 +44,8 @@ One deliberate design decision: tool names are derived from the `name` frontmatt
 
 ## Skills
 
+Stoic reflection has moved to the reflection coach in the `reflection-engine` repo (`skills/reflection-coach/`); `stoic-reflection-coach` was retired from this server.
+
 ### `invoke_rugby_session_coach`
 
 Expert rugby coach mentor that guides coaches through session planning via Socratic dialogue. Built around the Trojans RFC Coaching Framework and RFU principles (APES criteria, Coaching Habits, RFU Activate warm-up protocol).
@@ -58,10 +59,6 @@ One folder serves three surfaces:
 - **MCP tool** — `invoke_rugby_session_coach`, from this server.
 - **Claude Code skill** — copy or link `skills/rugby-session-coach/` into `~/.claude/skills/`. It installs unchanged.
 - **claude.ai skill** — run `python scripts/build_skill_zip.py` to write `dist/rugby-session-coach.zip`, then upload it in claude.ai Settings > Skills. The script drops the frontmatter keys claude.ai rejects (`persona`, `argument-hint`) from the zipped copy only, and leaves out `evals/`. Re-upload after each change to the skill.
-
-### `invoke_stoic_reflection_coach`
-
-Stoic philosophy coaching persona for navigating difficult situations using Socratic dialogue rather than lectures. Applies the dichotomy of control as the core analytical frame, the four Stoic virtues as guides to action, and six practical exercises. Includes guardrails: explicitly flags when a situation warrants professional help rather than philosophy.
 
 ### `invoke_youtube_search`
 

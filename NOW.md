@@ -12,9 +12,9 @@ Do a real `yt-research-pipeline` run to prove the reworked Phases 4-5 (exclusion
 
 ## Context
 - Purpose: built for the YouTube to NotebookLM research cycle; also a shared skills layer between Claude Code and Claude Desktop
-- Registered once, at user scope, as `wayne-skills`; 5 tools (notebooklm, rugby-session-coach, stoic-reflection-coach, youtube-search, yt-research-pipeline)
+- Registered once, at user scope, as `wayne-skills`; 4 tools (notebooklm, rugby-session-coach, youtube-search, yt-research-pipeline); Stoic reflection is the reflection coach's now (`reflection-engine`, `skills/reflection-coach/`)
 - Frontmatter: single-line `description:` only (line-based parser); `persona: true` opts a skill into the coaching wrapper
-- `skills/notebooklm/` is gitignored, so a fresh clone registers 4 skills, not 5
+- `skills/notebooklm/` is gitignored, so a fresh clone registers 3 skills, not 4
 - How it works: `Resources/Vault Maintenance/Wayne Skills Server Guide.html` in the vault
 - a1cleanup's Stage 7.10b reviews the yt-research skill here; check a1cleanup's NOW.md before changing it
 - Obsidian: none (no vault folder exists)
