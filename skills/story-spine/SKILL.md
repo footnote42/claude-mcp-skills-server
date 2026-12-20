@@ -1,6 +1,6 @@
 ---
 name: story-spine
-description: Use when Wayne wants a pitch, proposal, post, video script, project brief, README or goal told as a story before the specs ("story-spine this", "spine it", "lead with the story", "why would anyone care", "make this less dull"), or wants to check whether a project knows why it exists. Applies the six-beat Pixar Story Spine and tests it. Not for issues, status reports or routine updates, which need facts fast.
+description: Use when Wayne wants to check whether a task fits a project's story ("does this fit", "fit check", "is this for its own sake"), or wants a pitch, proposal, post, video script, project brief, README or goal told as a story before the specs ("story-spine this", "spine it", "lead with the story", "why would anyone care", "make this less dull"), or wants to check whether a project knows why it exists. Applies the six-beat Pixar Story Spine and tests it. Not for issues, status reports or routine updates, which need facts fast.
 argument-hint: "[draft text, idea, or project name] [audience]"
 ---
 
@@ -34,6 +34,7 @@ Lead with the story, not the specs. The reader should care about the ending befo
 - **Draft (default):** turn a draft or idea into spine-first copy: the six beats, the tests, then the rewritten piece with the story first and the detail after.
 - **Check:** for an existing piece, just run the tests and name the weakest beat. Don't rewrite it unless asked.
 - **Goal check:** for one of Wayne's own projects. Write its spine from its goal. A blank beat 3 means it's unclear why the project exists. A feature-list beat 6 means the goal is wrong. Say which, in one line.
+- **Fit:** for a task inside one of Wayne's projects. Take the project's spine (write it first if there isn't one) and say in one line which beat the task moves. If it moves none, say "plumbing for its own sake: park or drop it". For the Trusted System, the question is whether it takes something off the list in Wayne's head.
 - **Script:** for a short video, beats 2 and 3 must land in the first 5 seconds. Give a timing for each beat.
 
 ## Style
