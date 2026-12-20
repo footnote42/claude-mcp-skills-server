@@ -20,7 +20,7 @@ Lead with the story, not the specs. The reader should care about the ending befo
 ## Steps
 
 1. **Find the input.** It may be a draft, a rough idea or a project. If the audience isn't clear, ask one question: "Who is this for?" Otherwise don't ask; work with what's there.
-2. **Draft the spine.** Write the six beats, one or two plain sentences each, in the audience's words. Use a real person, a real moment and a concrete detail. Leave out product names, tech and numbers.
+2. **Draft the spine.** Write the six beats, one or two plain sentences each, in the audience's words. Use a real person, a real moment and a concrete detail. Leave out product names, tech and numbers. Never invent a beat the input doesn't give, beat 3 above all: leave it as `[?]` and ask for the real moment.
 3. **Test it.** Report each test as pass or fail, with one line of why:
    - **Name test:** remove the product name. Does the story still make sense? If it stops making sense, the story is about the tool, so rewrite it.
    - **Beat 3 test:** is there a real, specific trigger? "Things were slow" fails. "The session fell apart because nobody pictured the same move" passes.
