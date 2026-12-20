@@ -7,6 +7,12 @@ Start here: read programme `NOW.md` (Start here) and `CLAUDE.md`; this repo's ow
 Step: tick-over · value: upkeep · next: rugby skill clean-up (#2) · size: S · by: Wayne · move: You
 PARKED — in production use as `wayne-skills`, healthy; not in programme plan-2026-11. No open issues or PRs.
 
+## Goal
+Set with Wayne, 20 Dec 2026.
+- **Aim:** one copy of each skill, the same on the phone, the desktop app and Claude Code. This repo becomes the single source, and the MCP server retires: it only reaches the laptop.
+- **Good enough:** editing a skill is one change plus one upload, with no second copies.
+- **Plan:** about a week's work, picked up later in the week of 21 Dec; then tick-over.
+
 ## Next
 Do a real `yt-research-pipeline` run to prove the reworked Phases 4-5 (exclusions from `metadata_scored.json`, `generate --wait`, `artifact retry`) against NotebookLM. Needs the PC (NotebookLM auth), so it is nitro work.
 
