@@ -79,7 +79,7 @@ End-to-end orchestration pipeline: YouTube search → credibility scoring → No
 4. Create a NotebookLM notebook and add top video URLs as sources
 5. Wait for source processing (uses background subagents for parallel waiting)
 6. Generate briefing doc (reliable), then attempt podcast and infographic (rate-limited)
-7. Output a folder: `yt-research-[topic]-[YYYYMMDD]/` containing `metadata.md`, `briefing.md`, `podcast.mp3`, `infographic.png`
+7. Output a folder: `yt-research-[topic]-[YYYYMMDD]/` containing only `metadata.md` and `briefing.md`. The podcast, infographic and JSON go to `~/NotebookLM-media/yt-research-[topic]-[YYYYMMDD]/`, which the last line of `briefing.md` names
 
 ---
 

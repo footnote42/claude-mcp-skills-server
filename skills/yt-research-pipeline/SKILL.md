@@ -39,6 +39,19 @@ User query
 [Phase 6] Download artifacts, report completion
 ```
 
+## Before Phase 1: Create the two folders
+
+Each run uses two folders with the same leaf name (see "Folder naming"):
+
+- **OUTPUT_DIR**, the run folder: only `metadata.md` and `briefing.md`.
+- **MEDIA_DIR**, `~/NotebookLM-media/<leaf name>/`: all JSON, `podcast.mp3` and `infographic.png`. These run to tens of MB, and the run folder is often inside a synced, git-tracked vault, so never write them there.
+
+In every command below, replace both names with full paths in `C:/Users/...` form. `~` is not expanded inside quotes or by Python.
+
+```bash
+mkdir -p "OUTPUT_DIR" "MEDIA_DIR"
+```
+
 ## Phase 1: Search YouTube
 
 The search script is at `C:/Users/kenho/Projects/claude-mcp-skills-server/skills/youtube-search/scripts/youtube_search.py`.
@@ -54,10 +67,10 @@ is query-specific — four angles surface videos a single query buries.
 SEARCH="C:/Users/kenho/Projects/claude-mcp-skills-server/skills/youtube-search/scripts/youtube_search.py"
 
 # One call per angle. Vary the wording; do not just repeat the topic.
-python "$SEARCH" "QUERY ANGLE A" --results 15 --months 6 --json > "OUTPUT_DIR/raw_a.json"
-python "$SEARCH" "QUERY ANGLE B" --results 15 --months 6 --json > "OUTPUT_DIR/raw_b.json"
-python "$SEARCH" "QUERY ANGLE C" --results 15 --months 6 --json > "OUTPUT_DIR/raw_c.json"
-python "$SEARCH" "QUERY ANGLE D" --results 15 --months 6 --json > "OUTPUT_DIR/raw_d.json"
+python "$SEARCH" "QUERY ANGLE A" --results 15 --months 6 --json > "MEDIA_DIR/raw_a.json"
+python "$SEARCH" "QUERY ANGLE B" --results 15 --months 6 --json > "MEDIA_DIR/raw_b.json"
+python "$SEARCH" "QUERY ANGLE C" --results 15 --months 6 --json > "MEDIA_DIR/raw_c.json"
+python "$SEARCH" "QUERY ANGLE D" --results 15 --months 6 --json > "MEDIA_DIR/raw_d.json"
 ```
 
 Merge and de-duplicate on video ID before scoring:
@@ -66,12 +79,12 @@ Merge and de-duplicate on video ID before scoring:
 python - <<'EOF'
 import glob, json
 seen, out = set(), []
-for f in sorted(glob.glob("OUTPUT_DIR/raw_*.json")):
+for f in sorted(glob.glob("MEDIA_DIR/raw_*.json")):
     for v in json.load(open(f, encoding="utf-8")):
         k = v.get("id") or v.get("url")
         if k and k not in seen:
             seen.add(k); out.append(v)
-json.dump(out, open("OUTPUT_DIR/raw_results.json", "w", encoding="utf-8"))
+json.dump(out, open("MEDIA_DIR/raw_results.json", "w", encoding="utf-8"))
 print(f"{len(out)} unique videos")
 EOF
 ```
@@ -85,16 +98,20 @@ Use the bundled scoring script:
 
 ```bash
 python "C:/Users/kenho/Projects/claude-mcp-skills-server/skills/yt-research-pipeline/scripts/score_and_report.py" \
-  "OUTPUT_DIR/raw_results.json" \
+  "MEDIA_DIR/raw_results.json" \
   --query "QUERY HERE" \
   --months 6 \
   --top 25 \
-  --report "OUTPUT_DIR/metadata.md"
+  --report "MEDIA_DIR/metadata.md"
+
+# The script writes metadata_scored.json beside the report, so report to MEDIA_DIR,
+# then move only the markdown to the run folder
+mv "MEDIA_DIR/metadata.md" "OUTPUT_DIR/metadata.md"
 ```
 
 This produces:
-- `metadata.md` — the structured credibility report (always kept, for reading at leisure)
-- `metadata_scored.json` — sorted list with scores (used in Phase 4)
+- `OUTPUT_DIR/metadata.md` — the structured credibility report (always kept, for reading at leisure)
+- `MEDIA_DIR/metadata_scored.json` — sorted list with scores (used in Phase 4)
 
 **How credibility scoring works** (explain this to the user if they ask):
 - **View popularity (40%)** — log-scaled, so very popular videos rank well but don't completely dominate
@@ -118,13 +135,13 @@ Create the notebook and add YouTube URLs as sources. Always use `PYTHONUTF8=1` o
 PYTHONUTF8=1 notebooklm create "YouTube Research: QUERY" --use --json
 ```
 
-Take URLs from `metadata_scored.json`, minus anything the user excluded in Phase 3. Do not use `score_and_report.py --urls-only` here, because it re-scores the raw file and would silently restore excluded videos.
+Take URLs from `MEDIA_DIR/metadata_scored.json`, minus anything the user excluded in Phase 3. Do not use `score_and_report.py --urls-only` here, because it re-scores the raw file and would silently restore excluded videos.
 
 ```bash
 python - <<'EOF'
 import json
 exclude = set()  # video IDs the user excluded in Phase 3
-for v in json.load(open("OUTPUT_DIR/metadata_scored.json", encoding="utf-8")):
+for v in json.load(open("MEDIA_DIR/metadata_scored.json", encoding="utf-8")):
     if v.get("id") not in exclude:
         print(v.get("webpage_url") or v.get("url") or f"https://www.youtube.com/watch?v={v['id']}")
 EOF
@@ -154,23 +171,26 @@ Generate in this order — from most reliable to least reliable:
 ```bash
 PYTHONUTF8=1 notebooklm generate report --format briefing-doc --wait --timeout 900 --json
 PYTHONUTF8=1 notebooklm download report "OUTPUT_DIR/briefing.md"
+
+# Last line of the briefing: where the media is. Run it again if you download the briefing again
+printf '\n\nMedia folder: %s\n' "MEDIA_DIR" >> "OUTPUT_DIR/briefing.md"
 ```
 
 **2. Podcast / audio overview (attempt, may fail due to rate limits):**
 ```bash
 PYTHONUTF8=1 notebooklm generate audio "Focus on key findings and credibility of sources" --wait --timeout 1200 --json
-PYTHONUTF8=1 notebooklm download audio "OUTPUT_DIR/podcast.mp3"
+PYTHONUTF8=1 notebooklm download audio "MEDIA_DIR/podcast.mp3"
 ```
 
 **3. Infographic (attempt, may fail):**
 ```bash
 PYTHONUTF8=1 notebooklm generate infographic --detail detailed --wait --timeout 900 --json
-PYTHONUTF8=1 notebooklm download infographic "OUTPUT_DIR/infographic.png"
+PYTHONUTF8=1 notebooklm download infographic "MEDIA_DIR/infographic.png"
 ```
 
 If any artifact generation fails (rate limit, timeout, error), note its artifact ID, log the failure and continue — don't block the whole pipeline. The briefing doc is the most important output and is almost never rate-limited; audio and infographic quotas are the usual failures.
 
-Retry a failed artifact in place rather than regenerating: `PYTHONUTF8=1 notebooklm artifact retry ARTIFACT_ID --wait` (see the `notebooklm` tool for the rest of the CLI).
+Retry a failed artifact in place rather than regenerating: `PYTHONUTF8=1 notebooklm artifact retry ARTIFACT_ID --wait`, then run its download command above (see the `notebooklm` tool for the rest of the CLI).
 
 ## Phase 6: Final output report
 
@@ -182,8 +202,11 @@ Research pipeline complete for: "QUERY"
 Output folder: OUTPUT_DIR/
   metadata.md      — Video credibility report (view + channel + engagement data)
   briefing.md      — NotebookLM analysis briefing document
+
+Media folder: MEDIA_DIR/
   podcast.mp3      — Audio overview  [or: FAILED - rate limited, retry manually]
   infographic.png  — Visual summary  [or: FAILED - rate limited, retry manually]
+  *.json           — Raw and scored search results
 
 NotebookLM notebook: "YouTube Research: QUERY"
   Notebook ID: NOTEBOOK_ID
@@ -195,9 +218,9 @@ To retry a failed artifact:
   PYTHONUTF8=1 notebooklm artifact retry ARTIFACT_ID --wait
 ```
 
-## Output folder naming
+## Folder naming
 
-Name the output folder to be findable later:
+Both folders share one leaf name, so each is findable from the other:
 
 ```
 yt-research-[sanitized-query]-[YYYYMMDD]/
@@ -205,7 +228,8 @@ yt-research-[sanitized-query]-[YYYYMMDD]/
 
 Example: `yt-research-quantum-computing-20260312/`
 
-Create it in the current working directory, or in a `~/Research/` folder if the user has one.
+- OUTPUT_DIR goes in the current working directory, or in a `~/Research/` folder if the user has one.
+- MEDIA_DIR always goes in `~/NotebookLM-media/`, wherever the run folder is.
 
 ## Handling edge cases
 
