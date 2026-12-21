@@ -77,3 +77,5 @@ Expected: no output (silent success). Any `WARNING: Skipping skill` line means t
 ## MCP Registration Note
 
 The `claude mcp add` command stores config in `~/.claude.json` scoped to this project. Use absolute paths with forward slashes on Windows — backslashes cause JSON escape failures. Always use the `.venv` Python so the `mcp` package is on the path.
+
+**Status lives in `NOW.md`.** Keep the `## Status` line current when the step changes; tasks are GitHub issues on the Programme board. Don't keep status anywhere else. (Programme manual, "Where things live".)
