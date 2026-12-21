@@ -57,8 +57,8 @@ The single source for rugby sessions. Entry points: `plan`, `review` (post-sessi
 One folder serves three surfaces:
 
 - **MCP tool** — `invoke_rugby_session_coach`, from this server.
-- **Claude Code skill** — copy or link `skills/rugby-session-coach/` into `~/.claude/skills/`. It installs unchanged.
-- **claude.ai skill** — run `python scripts/build_skill_zip.py` to write `dist/rugby-session-coach.zip`, then upload it in claude.ai Settings > Skills. The script drops the frontmatter keys claude.ai rejects (`persona`, `argument-hint`) from the zipped copy only, and leaves out `evals/`. Re-upload after each change to the skill.
+- **Claude Code skill** — installed by the publish step (see [Publish a skill](#publish-a-skill)), with `SKILL.md` unchanged.
+- **claude.ai skill** — the zip from the same step, uploaded in claude.ai Settings > Skills. The script drops the frontmatter keys claude.ai rejects (`persona`, `argument-hint`) from the zipped copy only, and leaves out `evals/`. Re-upload after each change to the skill.
 
 ### `invoke_youtube_search`
 
@@ -136,6 +136,22 @@ Skill body here — persona, methodology, instructions.
 2. Restart the server (`claude mcp restart wayne-skills` in Claude Code, or restart the desktop app).
 
 Skill content is re-read on every tool call — edits to the body take effect immediately. Changes to `name` or `description` frontmatter require a restart.
+
+---
+
+## Publish a skill
+
+This repo is the single source. After changing a skill:
+
+1. Edit `skills/<skill>/SKILL.md`. `name` must match the folder name.
+2. Commit.
+3. Build: `python scripts/build_skill_zip.py --all` writes `dist/<skill>.zip` for every skill. It refuses a skill with no `name` or `description`.
+4. Upload the changed skill's zip in claude.ai Settings > Skills.
+5. Install for Claude Code: `python scripts/build_skill_zip.py --install ~/.claude/skills`. Each skill is reported as `new`, `same` or `differs`.
+
+Add `--check` to step 5 to see the report without changing anything. A copy that differs is left alone unless you add `--force`, which first moves the old copy to `.replaced-<timestamp>/` in the same folder. Skills that aren't in this repo are never touched, and symlinks are refused.
+
+Tests: `python -m unittest discover -s tests`
 
 ---
 
