@@ -52,7 +52,7 @@ Expert rugby coach mentor that guides coaches through session planning via Socra
 
 Does not write the session plan for you — it coaches you through building it. Covers context gathering, priority identification, structure development, and logistics, then generates two artefacts: a full structured session plan and a condensed WhatsApp summary for the coaching team.
 
-The single source for rugby sessions. Entry points: `plan`, `review` (post-session retro), `capture` (file to the vault at `Areas/Rugby Coaching/Seasons/<season>/Sessions/YYYYMMDD - <Event>.md` with OKF frontmatter) and `periodize` (multi-week block).
+The single source for rugby sessions. Entry points: `plan`, `capture` (file a plan or block to the vault at `Areas/Rugby Coaching/Seasons/<season>/Sessions/YYYYMMDD - <Event>.md` with OKF frontmatter) and `periodize` (multi-week block). A plan opens with the coach's open Rugby experiment, when there is one. Reflecting on a session belongs to the reflection coach (Rugby door); this skill never writes a retro.
 
 One folder serves three surfaces:
 

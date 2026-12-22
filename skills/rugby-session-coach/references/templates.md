@@ -7,6 +7,8 @@ Use these templates when generating Phase 5 outputs from the rugby-session-coach
 ## Template 1: Detailed Session Plan
 
 ```
+[The planning cue from SKILL.md: "**This week you're trying:** ..." and its tries. No open Rugby experiment: leave this out]
+
 # [AGE GROUP] SESSION PLAN
 **Date:** [Date]
 **Age Group:** [U6-U18]
@@ -168,7 +170,7 @@ Use these templates when generating Phase 5 outputs from the rugby-session-coach
 ---
 
 ## NOTES FOR NEXT SESSION
-[Space for post-session reflection]
+[What to carry into the next plan]
 ```
 
 ---
