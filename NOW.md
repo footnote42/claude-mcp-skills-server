@@ -4,8 +4,8 @@
 Start here: read programme `NOW.md` (Start here) and `CLAUDE.md`; this repo's own notes follow.
 
 ## Status
-Step: tick-over · value: upkeep · next: story-spine upload to claude.ai, then retire the MCP server (#8) · size: S · by: Wayne · move: Waiting
-Tick-over (as of 22 Dec): the publish step is built and the copies are compared (#8). The rugby skill here is ahead of the claude.ai copy (planning cue in, reflection mode out) until Wayne uploads it. Still in use on the laptop as `wayne-skills` until Wayne removes it.
+Step: tick-over · value: upkeep · next: retire the laptop's MCP server (#8) · size: S · by: Wayne · move: Waiting
+Tick-over (as of 22 Dec): the publish step is built and the copies are compared (#8). story-spine is saved to Wayne's claude.ai account (new text, PR 13). The rugby skill here is ahead of the claude.ai copy (planning cue in, reflection mode out) until Wayne uploads it. Still in use on the laptop as `wayne-skills` until Wayne removes it.
 
 ## Goal
 Set with Wayne, 20 Dec 2026.
