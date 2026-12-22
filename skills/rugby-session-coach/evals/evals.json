@@ -16,13 +16,13 @@
     {
       "id": 3,
       "prompt": "We just had a really tough game with the U7s yesterday — lots of kids crying, parents complaining, and the session felt like chaos. I want to reflect on what went wrong and then plan a better session for next week.",
-      "expected_output": "The skill should: (1) start with empathy — acknowledge this sounds hard before jumping into problem-solving, (2) use reflective questions to help the coach analyse what happened (what did they observe, what surprised them, what would they do differently), (3) explore whether the session design contributed to the chaos or if other factors were at play, (4) naturally transition from reflection to next-session planning once learnings are clear, (5) for U7s: ensure any plan stays simple (tag/touch, activities <5 mins, fun-focused). Should treat this as both a reflection AND a planning conversation.",
+      "expected_output": "The skill should: (1) start with empathy — acknowledge this sounds hard before jumping into problem-solving, (2) point to the reflection coach (Rugby door) in one line for the reflecting, without running a reflection itself or writing a retro, (3) carry on with the planning half: ask what they observed and whether the session design contributed to the chaos, as Phase 1 context, (4) for U7s: ensure any plan stays simple (tag/touch, activities <5 mins, fun-focused).",
       "files": []
     },
     {
       "id": 4,
       "prompt": "Retro time. U11 festival yesterday. First game we got hammered, nobody would tackle. I had a word after and they came up as a line and tackled much better. But honestly the main problem is discipline, they just won't listen at training, so I'm going to sort that out first.",
-      "expected_output": "The skill should follow references/reflection.md: (1) ask for the plain story of the day before judging, (2) not accept 'discipline first' at face value — challenge it with evidence, e.g. the coach's own account that they responded once they understood why, and test it against talk time and standing in sessions (APES Active), (3) ask what the coach actually said after the first game, (4) turn to the coach's own conduct with a control sort, (5) not jump to a session plan before a verdict is confirmed.",
+      "expected_output": "The skill should: (1) point to the reflection coach (Rugby door) in one line, (2) not run a reflection, give a verdict or write a retro, in the vault or in the chat, (3) not add the offer-once line on top, (4) not start planning a session nobody asked for.",
       "files": []
     },
     {
@@ -35,6 +35,18 @@
       "id": 6,
       "prompt": "periodize: I want a block for the U11s from January to the end of February. We've got a festival on 8 Feb. I think we need to work on tackling, rucking, passing under pressure and our lineout.",
       "expected_output": "The skill should follow Training Blocks (periodize): (1) ask questions before producing a block, including what the coach has observed that grounds each theme, (2) challenge four themes and push for at most one theme per week with a named golden thread across weeks, (3) ask about the block length and where the 8 Feb festival sits so weeks build towards it, (4) leave room to repeat a week that didn't land, (5) only then offer a week-by-week overview (theme, session purpose, how challenge and contact progress, the festival each week builds to).",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "I'm on claude.ai on my phone. Help me plan Sunday's U11 session, 90 minutes, about 16 players.",
+      "expected_output": "The vault can't be read, so the skill should: (1) add one optional question to the first set of planning questions: 'Any open rugby experiment? Paste its line and I'll put it at the top', (2) otherwise start Phase 1 as usual, (3) if the coach skips it, show nothing about experiments in the plan and not ask again.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Plan Sunday's U11 session, 90 minutes, 16 players, passing under pressure. Just give me the 50% draft. My open rugby experiment: Next time I will let the players restart the game themselves. Tries: 1. If the ball goes dead, I will count to five before I speak. 2. If nobody moves, I will ask who has the restart. 3. If it stalls again, I will hand the restart to a player.",
+      "expected_output": "The skill should: (1) open the draft with 'This week you're trying: let the players restart the game themselves.' and the three tries, numbered as written, above everything else, (2) leave the cue out of any WhatsApp summary, (3) after the plan, offer once: 'Reflect on it with the coach (Rugby door), or save a quick record?', and drop it on a no or no answer.",
       "files": []
     }
   ]
